@@ -37,6 +37,10 @@ Optional:
             - prompt_creation_mode (optional)
             - prompt_state (optional)
             - prompt_type (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -80,6 +84,11 @@ EOT
         prompt_type          = optional(string)
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
